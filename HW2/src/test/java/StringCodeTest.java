@@ -84,5 +84,11 @@ public class StringCodeTest {
 	}
 
 	// Need test cases for stringIntersect
-	
+    @Test
+	public void testStringIntersect_1(){
+        assertEquals(true, StringCode.stringIntersect("aaab","baaa",3));
+        assertEquals(true, StringCode.stringIntersect("aaabbbbbcc","baanjcwjehc",2));
+        assertEquals(false, StringCode.stringIntersect("aab","baaa",3));
+
+    }
 }

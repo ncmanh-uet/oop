@@ -20,7 +20,26 @@ public class CharGrid {
 	 * @return area for given char
 	 */
 	public int charArea(char ch) {
-		return 0; // YOUR CODE HERE
+            int res_Row = 0;
+            int res_Col = 0;
+            int rowMin = 1000;
+            int rowMax = 0;
+            int colMin = 1000;
+            int colMax = 0;
+            for(int i = 0;i< grid.length;i++){ //rows
+                for(int j = 0;j<grid[0].length;j++){ //cols
+                    if(grid[i][j] == ch){
+                        rowMax = Math.max(rowMax,i);
+                        rowMin = Math.min(rowMin,i);
+                        colMax = Math.max(colMax,j);
+                        colMin = Math.min(colMin,j);
+                    }
+                }
+            }
+            res_Row = rowMax - rowMin + 1;
+            res_Col = colMax -colMin + 1;
+
+		return res_Col * res_Row; // YOUR CODE HERE
 	}
 	
 	/**
